@@ -159,15 +159,17 @@ $trips_form.addEventListener("submit", async (e) => {
 		parseInt(minute_),
 		parseInt(price_),
 	);
-	console.log(data);
+
 	e.target.reset();
 });
 
 $search_form.addEventListener("submit", (e) => {
 	e.preventDefault();
+
 	const Fdata = new FormData($search_form);
 	$departure = Fdata.get("departure");
 	$arrival = Fdata.get("arrival");
+
 	$trips_list.innerHTML = "";
 	set_more_trips($departure, $arrival);
 });
@@ -181,5 +183,5 @@ $add_trips.addEventListener("click", () => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-	console.log("Hello world");
+	console.log("Hello world " + document.location);
 });
